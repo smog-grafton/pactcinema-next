@@ -1,0 +1,71 @@
+.film-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.875rem;
+  padding-bottom: 1.75rem;
+
+  label > span { display: block; margin-bottom: 0.25rem; font-size: 0.9375rem; color: var(--pact-mist); }
+  &[aria-busy="true"] + p + .card-style-grid, &[aria-busy="true"] ~ .card-style-grid { opacity: 0.5; }
+}
+
+@include media-breakpoint-down(md) {
+  .film-filters { grid-auto-columns: 10rem; grid-auto-flow: column; grid-template-columns: none; padding-right: var(--pact-gutter); padding-left: var(--pact-gutter); margin: 0 calc(var(--pact-gutter) * -1); overflow-x: auto; scrollbar-width: none; }
+}
+
+.search-form {
+  max-width: 48rem;
+  padding: clamp(2rem, 6vw, 4.5rem) 0 1.75rem;
+
+  .search-field { display: flex; gap: 0.75rem; margin-top: 1rem; }
+  .form-control { font-size: 1.125rem; }
+}
+
+.subject-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+
+  a { display: block; padding: 0.5rem 0.875rem; color: var(--bs-heading-color); border: 1px solid #5a686b; border-radius: var(--pact-frame); }
+  a:hover { color: var(--pact-ink); background: var(--pact-paper); border-color: var(--pact-paper); }
+}
+
+// The film page. On a phone the order is still, title, hook, facts, one action, then group use.
+.film-page {
+  .pact-note h1 { margin: 0; font-size: clamp(2.125rem, 4.4vw, 3.5rem); }
+  .film-original { margin: 0.25rem 0 0; color: var(--pact-paper-mist); }
+  .film-credit { margin: 1rem 0 0; font-weight: 600; }
+
+  .film-side { display: grid; gap: 0.75rem; align-self: end; padding: 1.5rem 0 0.25rem; }
+  .film-side .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+}
+
+.film-body {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) minmax(0, 28rem);
+  gap: clamp(2rem, 6vw, 6rem);
+  justify-content: space-between;
+  padding-top: clamp(2rem, 5vw, 4rem);
+
+  h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+  .synopsis { font-size: 1.125rem; line-height: 1.65; white-space: pre-line; }
+  .film-section { margin-top: 2.75rem; }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.25rem; padding: 0; margin: 0; list-style: none; }
+}
+
+@include media-breakpoint-down(lg) { .film-body { grid-template-columns: minmax(0, 1fr); } }
+
+// Ways to use the film: each row says what it is, what it costs, and until when.
+.film-ways {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  > li { padding: 1.25rem 0; border-top: 1px solid var(--pact-line); }
+  > li:last-child { border-bottom: 1px solid var(--pact-line); }
+  h3 { margin: 0; font-family: var(--bs-body-font-family); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
+  p { margin: 0.25rem 0 0; }
+  .btn { margin-top: 0.875rem; }
+}

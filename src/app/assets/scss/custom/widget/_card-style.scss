@@ -1,0 +1,87 @@
+.iq-card {
+  position: relative;
+  min-width: 0;
+
+  .img-box {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: var(--pact-slate);
+    border-radius: var(--pact-frame);
+
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease-out; }
+
+    &.is-empty {
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      font-family: var(--bs-heading-font-family);
+      font-size: 1.125rem;
+      color: var(--bs-heading-color);
+      text-align: center;
+    }
+  }
+
+  &.landscape-card .img-box { aspect-ratio: 16 / 9; }
+  &:hover .img-box img { transform: scale(1.03); }
+
+  .card-description { padding-top: 0.75rem; }
+
+  .iq-title {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.25;
+
+    // The whole card is the link, without wrapping everything in one.
+    a::after { position: absolute; inset: 0; content: ""; }
+    a:hover { color: var(--bs-heading-color); }
+  }
+
+  .card-facts { margin: 0.25rem 0 0; font-size: 0.9375rem; color: var(--pact-mist); }
+  .card-access { margin: 0.375rem 0 0; font-size: 0.9375rem; font-weight: 600; color: var(--pact-salmon); }
+  .card-access.is-quiet { font-weight: 500; color: var(--pact-mist); }
+  .card-note { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.45; }
+
+  // Sits in the caption, so nothing covers the artwork.
+  .card-description .add-to-wishlist-btn {
+    float: right;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -0.5rem -0.625rem 0 0.25rem;
+    color: var(--pact-mist);
+    background: none;
+
+    &:hover { color: var(--bs-heading-color); }
+    &[aria-pressed="true"] { color: var(--pact-salmon); }
+  }
+
+  .add-to-wishlist-btn {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    font-size: 1.25rem;
+    color: #fff;
+    background: rgba(13, 16, 17, 0.72);
+    border: 0;
+    border-radius: 50%;
+  }
+
+  > .add-to-wishlist-btn { position: absolute; top: 0.5rem; right: 0.5rem; }
+}
+
+.card-style-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 2.25rem 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &.is-poster { grid-template-columns: repeat(auto-fill, minmax(min(42%, 11.5rem), 1fr)); }
+}
+
+@include media-breakpoint-down(sm) { .card-style-grid { gap: 1.75rem 1rem; } }

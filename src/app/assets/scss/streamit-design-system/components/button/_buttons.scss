@@ -1,0 +1,65 @@
+.btn {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: var(--bs-border-radius);
+
+  i { font-size: 1.125em; }
+  &.is-busy { pointer-events: none; opacity: 0.75; }
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bs-primary-hover-bg);
+  --bs-btn-hover-border-color: var(--bs-primary-hover-border);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--bs-primary-active-bg);
+  --bs-btn-active-border-color: var(--bs-primary-active-border);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--bs-primary);
+  --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+.btn-outline-light {
+  --bs-btn-color: var(--bs-heading-color);
+  --bs-btn-border-color: #5a686b;
+  --bs-btn-hover-color: var(--pact-ink);
+  --bs-btn-hover-bg: var(--pact-paper);
+  --bs-btn-hover-border-color: var(--pact-paper);
+  --bs-btn-active-color: var(--pact-ink);
+  --bs-btn-active-bg: var(--pact-paper);
+  --bs-btn-active-border-color: var(--pact-paper);
+}
+
+.btn-link {
+  --bs-btn-color: var(--pact-salmon);
+  --bs-btn-hover-color: var(--bs-heading-color);
+  --bs-btn-active-color: var(--bs-heading-color);
+  padding-right: 0;
+  padding-left: 0;
+  text-decoration: none;
+
+  // Underline the words, not the icon.
+  &:not(:has(i)), span { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+}
+
+.btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #a8332f;
+  --bs-btn-border-color: #a8332f;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #8d2a26;
+  --bs-btn-hover-border-color: #8d2a26;
+}
+
+.btn-sm {
+  --bs-btn-padding-y: 0.5rem;
+  --bs-btn-padding-x: 0.9375rem;
+  --bs-btn-font-size: 0.9375rem;
+}

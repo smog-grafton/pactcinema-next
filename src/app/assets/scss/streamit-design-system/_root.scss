@@ -1,0 +1,27 @@
+:root {
+  --prefix: #{$variable-prefix};
+  --#{$variable-prefix}heading-font-family: #{$headings-font-family};
+
+  // PactCinema. Placeholder brand taken from the client's research documents.
+  --pact-ink: #161a1b;
+  --pact-night: #0d1011;
+  --pact-slate: #20282a;
+  --pact-line: #343f42;
+  --pact-mist: #98a3a2; // quiet text on dark
+  --pact-terracotta: #c2452f;
+  --pact-salmon: #f19c7d;
+  --pact-paper: #fffefb;
+  --pact-paper-ink: #1c2122;
+  --pact-paper-mist: #596463; // quiet text on paper
+  --pact-paper-line: #ddd8cf;
+  --pact-paper-link: #9e3324;
+
+  --pact-gutter: clamp(1rem, 4vw, 3.75rem);
+  --pact-frame: 5px; // the corner of the frames in the logo
+  --header-height: 4.5rem;
+}
+
+::selection {
+  color: var(--pact-paper);
+  background: var(--pact-terracotta);
+}

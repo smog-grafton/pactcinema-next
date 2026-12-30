@@ -1,0 +1,133 @@
+body { min-height: 100vh; font-optical-sizing: auto; }
+
+h1, h2, h3, h4 { letter-spacing: -0.012em; text-wrap: balance; }
+
+h1 { font-size: clamp(2.125rem, 5vw, 3.25rem); }
+h2 { font-size: clamp(1.625rem, 3vw, 2.125rem); }
+
+:focus-visible { outline: 3px solid var(--pact-salmon) !important; outline-offset: 2px; }
+
+.container-fluid { padding-right: var(--pact-gutter); padding-left: var(--pact-gutter); max-width: 100rem; }
+.section-padding { padding: clamp(1.75rem, 3.5vw, 2.75rem) 0; }
+.text-quiet { color: var(--pact-mist) !important; }
+.object-cover { object-fit: cover; }
+.measure { max-width: 66ch; }
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  color: var(--pact-paper-ink);
+  background: var(--pact-paper);
+  transform: translateY(-200%);
+
+  &:focus { color: var(--pact-paper-ink); transform: none; }
+}
+
+// Running text from the admin: about, terms, festival descriptions.
+.pact-prose {
+  max-width: 66ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+
+  h2 { margin: 2.5rem 0 0.75rem; font-size: 1.5rem; }
+  h3 { margin: 2rem 0 0.5rem; font-size: 1.1875rem; }
+  a { color: var(--pact-salmon); text-decoration: underline; text-underline-offset: 0.2em; }
+  li + li { margin-top: 0.375rem; }
+}
+
+// Label on the left, answer on the right.
+.pact-facts {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) 1fr;
+  gap: 0;
+  margin: 0;
+
+  dt, dd { padding: 0.75rem 0; margin: 0; border-top: 1px solid var(--pact-line); }
+  dt { padding-right: 1.5rem; font-weight: 500; color: var(--pact-mist); }
+  dd { color: var(--bs-heading-color); overflow-wrap: anywhere; }
+}
+
+.pact-alert {
+  display: flex;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.875rem 1rem;
+  margin: 0;
+  color: var(--bs-heading-color);
+  background: var(--pact-slate);
+  border-left: 3px solid var(--pact-mist);
+
+  i { flex: none; margin-top: 0.125em; font-size: 1.25rem; color: var(--pact-mist); }
+  p { margin: 0; }
+  &.is-bad { border-color: #f2938a; i { color: #f2938a; } }
+  &.is-good { border-color: #8fceac; i { color: #8fceac; } }
+  &.is-wait { border-color: #e8c379; i { color: #e8c379; } }
+}
+
+.pact-note .pact-alert { background: #f4f0e8; }
+
+.pact-empty {
+  max-width: 40rem;
+  padding: 2.5rem 0;
+
+  h2 { font-size: 1.5rem; }
+  p { max-width: 52ch; }
+}
+
+.pact-form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem; }
+}
+
+// Large choices that behave like radio buttons.
+.pact-choices {
+  display: grid;
+  gap: 0.625rem;
+
+  label {
+    display: flex;
+    gap: 0.875rem;
+    align-items: start;
+    padding: 0.875rem 1rem;
+    cursor: pointer;
+    border: 1px solid #536164;
+    border-radius: var(--bs-border-radius);
+
+    &:hover { border-color: var(--bs-body-color); }
+    &:has(input:checked) { background: var(--pact-slate); border-color: var(--pact-salmon); }
+    &:has(input:focus-visible) { outline: 3px solid var(--pact-salmon); outline-offset: 2px; }
+  }
+
+  input { flex: none; width: 1.125rem; height: 1.125rem; margin-top: 0.2rem; accent-color: var(--bs-primary); }
+  strong { display: block; font-weight: 600; color: var(--bs-heading-color); }
+  small { font-size: 0.9375rem; color: var(--pact-mist); }
+  &.is-row { grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+}
+
+.pact-spinner {
+  display: inline-block;
+  width: 1.125em;
+  height: 1.125em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: pact-turn 0.8s linear infinite;
+}
+@keyframes pact-turn { to { transform: rotate(1turn); } }
+
+.pact-shimmer {
+  background: linear-gradient(100deg, var(--pact-slate) 40%, #2a3437 50%, var(--pact-slate) 60%) 0 0 / 300% 100%;
+  border-radius: var(--pact-frame);
+  animation: pact-shimmer 1.6s linear infinite;
+}
+@keyframes pact-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

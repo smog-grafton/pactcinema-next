@@ -1,0 +1,39 @@
+// The programme note: a sheet of paper laid over a film still, like the two frames in the logo.
+.pact-note {
+  --bs-heading-color: var(--pact-paper-ink);
+  --bs-body-color: var(--pact-paper-ink);
+  --pact-mist: var(--pact-paper-mist);
+  --pact-line: var(--pact-paper-line);
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  color: var(--pact-paper-ink);
+  background: var(--pact-paper);
+  border-radius: var(--pact-frame);
+
+  a:not(.btn) { color: var(--pact-paper-link); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  h1 a, h2 a, h3 a { color: inherit !important; text-decoration: none !important; }
+
+  .btn-outline-light {
+    --bs-btn-color: var(--pact-paper-ink);
+    --bs-btn-border-color: #8a9190;
+    --bs-btn-hover-color: var(--pact-paper);
+    --bs-btn-hover-bg: var(--pact-paper-ink);
+    --bs-btn-hover-border-color: var(--pact-paper-ink);
+  }
+
+  .btn-link { --bs-btn-color: var(--pact-paper-link); --bs-btn-hover-color: var(--pact-paper-ink); }
+
+  :focus-visible { outline-color: var(--pact-paper-link); }
+
+  .note-hook {
+    max-width: 46ch;
+    margin: 0.75rem 0 0;
+    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+    line-height: 1.5;
+  }
+
+  .note-facts { max-width: 52ch; margin: 0.875rem 0 0; color: var(--pact-paper-mist); }
+  .note-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 1.5rem; }
+  .note-actions:empty { display: none; }
+  .note-price { font-size: 0.9375rem; color: var(--pact-paper-mist); }
+}

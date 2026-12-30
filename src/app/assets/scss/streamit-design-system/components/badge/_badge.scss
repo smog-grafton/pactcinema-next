@@ -1,0 +1,19 @@
+.badge {
+  line-height: normal;
+  font-weight: 600;
+}
+
+// A state, always with words.
+.pact-state {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--pact-mist);
+  white-space: nowrap;
+
+  &.is-good { color: #8fceac; }
+  &.is-wait { color: #e8c379; }
+  &.is-bad { color: #f2938a; }
+}

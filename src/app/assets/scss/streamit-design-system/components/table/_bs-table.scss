@@ -1,0 +1,11 @@
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--bs-body-color);
+  --bs-table-border-color: var(--pact-line);
+
+  th { font-weight: 600; color: var(--pact-mist); white-space: nowrap; }
+  td { vertical-align: middle; }
+  th, td { padding: 0.875rem 1.25rem 0.875rem 0; }
+  .number + :not(.number) { padding-left: 1.5rem; }
+  .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+}

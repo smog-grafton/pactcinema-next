@@ -1,0 +1,28 @@
+.iq-accordian-block {
+  border-bottom: 1px solid var(--pact-line);
+
+  > summary {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    font-family: var(--bs-heading-font-family);
+    font-size: 1.1875rem;
+    color: var(--bs-heading-color);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    i { color: var(--pact-salmon); transition: transform 0.2s; }
+  }
+
+  &[open] > summary i { transform: rotate(45deg); }
+}
+
+.iq-accordian-details {
+  max-width: 68ch;
+  padding-bottom: 1.5rem;
+
+  > :last-child { margin-bottom: 0; }
+}

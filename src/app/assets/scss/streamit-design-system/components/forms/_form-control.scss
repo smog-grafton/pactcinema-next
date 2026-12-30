@@ -1,0 +1,38 @@
+.form-label {
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+  color: var(--bs-heading-color);
+}
+
+.form-control,
+.form-select {
+  color: var(--bs-heading-color);
+  background-color: var(--pact-night);
+  border-color: #536164; // 3:1 against the page, so the edge of a field can be seen
+
+  &:focus { background-color: var(--pact-night); border-color: var(--pact-salmon); }
+  &::placeholder { color: #869190; }
+  &:disabled { background-color: transparent; }
+}
+
+// The button inside a file field.
+.form-control::file-selector-button { font-weight: 600; color: var(--bs-heading-color); background-color: var(--pact-slate); }
+.form-control:hover:not(:disabled):not([readonly])::file-selector-button { background-color: #2a3437; }
+
+textarea.form-control { min-height: 7rem; }
+
+.form-text { color: var(--pact-mist); }
+.optional { font-weight: 400; color: var(--pact-mist); }
+
+.invalid-feedback {
+  display: block;
+  font-size: 0.9375rem;
+  color: #f2938a;
+}
+
+fieldset > legend {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bs-heading-color);
+}

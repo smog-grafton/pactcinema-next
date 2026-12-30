@@ -1,0 +1,18 @@
+@each $color, $value in $theme-colors {
+  :root {
+    --#{$variable-prefix}#{$color}: #{$value};
+    --#{$variable-prefix}#{$color}-rgb: #{to-rgb($value)};
+    --#{$variable-prefix}#{$color}-bg-subtle: #{tint-color($value, 80%)};
+    --#{$variable-prefix}#{$color}-border-subtle: #{tint-color($value, 60%)};
+    --#{$variable-prefix}#{$color}-hover-bg: #{shade-color($value, 14%)};
+    --#{$variable-prefix}#{$color}-hover-border: #{shade-color($value, 14%)};
+    --#{$variable-prefix}#{$color}-active-bg: #{shade-color($value, 24%)};
+    --#{$variable-prefix}#{$color}-active-border: #{shade-color($value, 24%)};
+  }
+}
+
+[data-bs-theme="dark"] {
+  --#{$prefix}gray-900: #20282a;
+  --#{$prefix}gray-900-rgb: 32, 40, 42;
+  --#{$prefix}gray-800: #2a3336;
+}

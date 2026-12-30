@@ -1,0 +1,16 @@
+.iq-breadcrumb {
+  padding: clamp(2rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+
+  h1 { max-width: 22ch; margin: 0; text-wrap: balance; }
+  .lead { max-width: 60ch; margin: 0.875rem 0 0; font-size: 1.125rem; color: var(--bs-body-color); }
+}
+
+.pact-back {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  color: var(--pact-mist);
+
+  &:hover { color: var(--bs-heading-color); }
+}

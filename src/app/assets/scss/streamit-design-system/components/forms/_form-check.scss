@@ -1,0 +1,8 @@
+.form-check-input {
+  width: 1.125em;
+  height: 1.125em;
+  margin-top: 0.2em;
+  border-color: #7d8a8b;
+
+  &:checked { background-color: var(--bs-primary); border-color: var(--bs-primary); }
+}

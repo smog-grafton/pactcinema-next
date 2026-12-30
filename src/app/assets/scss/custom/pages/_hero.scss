@@ -1,0 +1,58 @@
+// A still, the note laid over its lower edge, and what else is on beside it.
+.pact-hero {
+  .hero-still {
+    position: relative;
+    height: clamp(16rem, 58vh, 42rem);
+    overflow: hidden;
+    background: var(--pact-night);
+
+    img { object-fit: cover; }
+  }
+
+  .hero-under {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .pact-note { margin-top: clamp(-14rem, -22vh, -7rem); }
+  .pact-note h1, .pact-note h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.125rem); }
+  .pact-laurel { margin-bottom: 0.875rem; }
+}
+
+.hero-queue {
+  padding-top: 1.25rem;
+
+  ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.875rem; padding: 0; margin: 0; list-style: none; }
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    color: var(--pact-mist);
+    text-align: left;
+    background: none;
+    border: 0;
+
+    .thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--pact-frame); outline: 2px solid transparent; outline-offset: 3px; }
+    .thumb img { object-fit: cover; opacity: 0.72; transition: opacity 0.2s; }
+    .name { display: -webkit-box; margin-top: 0.625rem; overflow: hidden; font-size: 0.9375rem; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    &:hover, &[aria-pressed="true"] { color: var(--bs-heading-color); }
+    &:hover .thumb img, &[aria-pressed="true"] .thumb img { opacity: 1; }
+    &[aria-pressed="true"] .thumb { outline-color: var(--bs-primary); }
+  }
+}
+
+@include media-breakpoint-down(lg) {
+  .pact-hero {
+    .hero-still { height: auto; aspect-ratio: 16 / 10; max-height: 62vh; }
+    .hero-under { grid-template-columns: minmax(0, 1fr); }
+    .pact-note { margin-top: -2.5rem; }
+  }
+
+  .hero-queue {
+    padding-top: 0;
+    ul { grid-template-columns: none; grid-auto-columns: 9rem; grid-auto-flow: column; padding: 0.25rem var(--pact-gutter) 0.5rem; margin: 0 calc(var(--pact-gutter) * -1); overflow-x: auto; scrollbar-width: none; }
+  }
+}
